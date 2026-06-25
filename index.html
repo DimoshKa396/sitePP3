@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+  <title>Доброе дело — благотворительный фонд</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(120deg, #e7fff0 0%, #f9fff9 30%, #d6ffe7 60%, #f3fff7 100%);
+      color: #173327;
+      overflow-x: hidden;
+      font-size: 18px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: 
+      radial-gradient(circle at 15% 20%, rgba(0, 255, 102, 0.28), transparent 25%),
+      radial-gradient(circle at 85% 10%, rgba(0, 200, 80, 0.25), transparent 30%),
+      radial-gradient(circle at 80% 85%, rgba(50, 255, 150, 0.22), transparent 25%),
+      radial-gradient(circle at 30% 75%, rgba(0, 180, 70, 0.18), transparent 28%);
+      z-index: -1;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: auto;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 180, 75, 0.85);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 6px 20px rgba(0, 90, 30, 0.2);
+    }
+
+    .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.25s ease;
+      display: inline-block;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      backdrop-filter: blur(4px);
+    }
+
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.92);
+      color: #00883a;
+      border-color: white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .hero {
+      padding: 80px 0 90px;
+      background: linear-gradient(135deg, #00c853, #00e676);
+      border-radius: 0 0 60px 60px;
+      border: 12px solid #00ff7f;
+      box-shadow: 0 0 0 10px rgba(0, 255, 120, 0.2), 0 25px 60px rgba(0, 180, 70, 0.3);
+      color: white;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 68px;
+      line-height: 1.05;
+      font-weight: 800;
+      text-shadow: 0 4px 12px rgba(0, 60, 20, 0.2);
+    }
+
+    .lead {
+      font-size: 22px;
+      margin: 28px 0;
+      max-width: 600px;
+      opacity: 0.95;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 18px 34px;
+      border-radius: 50px;
+      background: white;
+      color: #00a84f;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      border: 5px solid #ffffff;
+      outline: 4px solid rgba(0, 160, 70, 0.5);
+      outline-offset: 6px;
+      transition: all 0.2s ease;
+      font-size: 20px;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #f0fff4;
+      border-color: #ffffff;
+      outline-color: #00c853;
+      outline-offset: 8px;
+      box-shadow: 0 22px 48px rgba(0, 100, 30, 0.3);
+      transform: scale(1.02);
+      border-width: 6px;
+    }
+
+    .btn-green {
+      background: #00c853;
+      color: white;
+      border: none;
+      outline: 3px solid #00e676;
+      outline-offset: 4px;
+    }
+
+    .btn-green:hover {
+      background: #00e676;
+      color: white;
+    }
+
+    .coin-wrapper {
+      height: 520px;
+      border-radius: 36px;
+      background: transparent;
+      box-shadow: 0 30px 60px rgba(0, 120, 50, 0.35);
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+    }
+
+    .coin-wrapper:active {
+      cursor: grabbing;
+    }
+
+    .coin-wrapper canvas {
+      display: block;
+    }
+
+    section {
+      padding: 75px 0;
+      margin: 35px auto;
+      width: min(1220px, 95%);
+      background: rgba(255, 255, 255, 0.55);
+      border: 10px solid #00d45f;
+      border-radius: 42px;
+      box-shadow: 0 0 0 8px rgba(0, 230, 118, 0.18), 0 20px 50px rgba(0, 180, 70, 0.18);
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 48px;
+      margin-bottom: 35px;
+      color: #00a84f;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: 28px;
+      margin-bottom: 18px;
+      color: #00883a;
+      font-weight: 700;
+    }
+
+    .cards-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .card-vertical {
+      background: linear-gradient(135deg, #ffffff, #e8fff0);
+      border: 2px solid rgba(0, 220, 90, 0.3);
+      border-radius: 30px;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0, 160, 60, 0.15);
+      transition: 0.2s;
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .card-vertical:hover {
+      border-color: #00e676;
+      box-shadow: 0 20px 40px rgba(0, 180, 70, 0.2);
+    }
+
+    .card-icon-wrapper {
+      flex-shrink: 0;
+      width: 120px;
+    }
+
+    .project-icon-large {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid rgba(0, 220, 90, 0.3);
+      box-shadow: 0 8px 20px rgba(0, 160, 60, 0.15);
+      transition: transform 0.2s ease;
+    }
+
+    .card-vertical:hover .project-icon-large {
+      transform: scale(1.05);
+      border-color: #00e676;
+    }
+
+    .card-content {
+      flex: 1;
+    }
+
+    .card-content h3 {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .card-content p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 15px;
+      color: #2d4a3a;
+    }
+
+    .stats-badge {
+      display: inline-block;
+      background: #e8fff0;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 19px;
+      color: #00883a;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    .help-detail {
+      font-size: 20px;
+      line-height: 1.8;
+      margin: 20px 0;
+      color: #2d4a3a;
+    }
+
+    .help-detail strong {
+      color: #00883a;
+    }
+
+    .help-action-btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 16px 32px;
+      background: #00b94d;
+      color: white;
+      border-radius: 50px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .help-action-btn:hover {
+      background: #009f3c;
+      box-shadow: 0 10px 24px rgba(0, 120, 40, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .about-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .about-text {
+      flex: 1 1 50%;
+      min-width: 280px;
+    }
+
+    .about-image {
+      flex: 1 1 40%;
+      min-width: 240px;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: auto;
+      border-radius: 32px;
+      border: 6px solid white;
+      box-shadow: 0 20px 40px rgba(0, 120, 50, 0.25);
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .about-image img:hover {
+      transform: scale(1.01);
+    }
+
+    .about-text ul {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 12px;
+    }
+
+    .about-text li {
+      padding-left: 28px;
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .about-text li::before {
+      content: "●";
+      color: #00b94d;
+      font-size: 28px;
+      position: absolute;
+      left: 0;
+      top: -2px;
+    }
+
+    .about-text p {
+      font-size: 20px;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .about-text strong {
+      color: #00883a;
+    }
+
+    footer {
+      background: #00b94d;
+      color: white;
+      text-align: center;
+      padding: 45px;
+      margin-top: 40px;
+      font-weight: 500;
+      font-size: 18px;
+    }
+
+    .gallery3d {
+      width: 100%;
+      height: 550px;
+      position: relative;
+      transform-style: preserve-3d;
+      perspective: 1400px;
+    }
+
+    .gallery-item {
+      position: absolute;
+      width: 220px;
+      height: 300px;
+      left: 50%;
+      top: 50%;
+      margin-left: -110px;
+      margin-top: -150px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 4px solid white;
+      box-shadow: 0 20px 45px rgba(0, 180, 70, 0.25);
+      transition: transform 0.6s;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Стили для карточек форм пожертвования */
+    .donate-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .donate-card {
+      border-radius: 28px;
+      padding: 30px 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .donate-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(0, 120, 40, 0.3);
+    }
+
+    .donate-card .card-graphic {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+
+    .donate-card:hover .card-graphic {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .donate-card .card-title {
+      font-size: 22px;
+      font-weight: 800;
+      position: relative;
+      z-index: 2;
+    }
+
+    .donate-card .card-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .donate-card .card-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.15;
+      z-index: 1;
+    }
+
+    /* Карточка 1 */
+    .card-lightning {
+      background: linear-gradient(135deg, #fff9e6, #fff3cc);
+      border: 3px solid #ffc107;
+      box-shadow: 0 10px 30px rgba(255, 193, 7, 0.25);
+    }
+    .card-lightning .card-graphic {
+      background: linear-gradient(135deg, #ffc107, #ff9800);
+      box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
+    }
+    .card-lightning .card-title { color: #e65100; }
+    .card-lightning .card-badge { background: #ffc107; color: #5d3a00; }
+
+    /* Карточка 2 */
+    .card-steps {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border: 3px solid #4caf50;
+      box-shadow: 0 10px 30px rgba(76, 175, 80, 0.25);
+    }
+    .card-steps .card-graphic {
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      box-shadow: 0 8px 25px rgba(46, 125, 50, 0.4);
+    }
+    .card-steps .card-title { color: #1b5e20; }
+    .card-steps .card-badge { background: #4caf50; color: white; }
+
+    /* Карточка 3 */
+    .card-coins {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      border: 3px solid #2196f3;
+      box-shadow: 0 10px 30px rgba(33, 150, 243, 0.25);
+    }
+    .card-coins .card-graphic {
+      background: linear-gradient(135deg, #2196f3, #1565c0);
+      box-shadow: 0 8px 25px rgba(21, 101, 192, 0.4);
+    }
+    .card-coins .card-title { color: #0d47a1; }
+    .card-coins .card-badge { background: #2196f3; color: white; }
+
+    /* Карточка 4 */
+    .card-heartbeat {
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      border: 3px solid #e91e63;
+      box-shadow: 0 10px 30px rgba(233, 30, 99, 0.25);
+    }
+    .card-heartbeat .card-graphic {
+      background: linear-gradient(135deg, #e91e63, #ad1457);
+      box-shadow: 0 8px 25px rgba(173, 20, 87, 0.4);
+      animation: heartbeat 1.5s ease infinite;
+    }
+    .card-heartbeat .card-title { color: #880e4f; }
+    .card-heartbeat .card-badge { background: #e91e63; color: white; }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      10% { transform: scale(1.12); }
+      20% { transform: scale(1); }
+      30% { transform: scale(1.12); }
+      40% { transform: scale(1); }
+    }
+
+    /* Модальное окно */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 40, 20, 0.7);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-content {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 40px;
+      max-width: 600px;
+      width: 92%;
+      box-shadow: 0 30px 60px rgba(0, 80, 20, 0.4);
+      border: 3px solid #00e676;
+      position: relative;
+      animation: modalPop 0.25s ease;
+      margin: 20px;
+    }
+
+    @keyframes modalPop {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 36px;
+      font-weight: bold;
+      color: #00883a;
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      z-index: 10;
+    }
+
+    .close-btn:hover { color: #00c853; }
+
+    .modal h3 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      color: #00a84f;
+    }
+
+    .modal .modal-subtitle {
+      font-size: 18px;
+      color: #5a7a65;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    .modal input,
+    .modal textarea,
+    .modal select {
+      width: 100%;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border-radius: 20px;
+      border: 2px solid #c0f0d0;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 18px;
+      background: #f9fff9;
+      transition: 0.2s;
+    }
+
+    .modal input:focus,
+    .modal textarea:focus,
+    .modal select:focus {
+      border-color: #00c853;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(0, 200, 80, 0.2);
+    }
+
+    .modal .btn { width: 100%; text-align: center; }
+
+    .form-row {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .form-row > * { flex: 1; min-width: 120px; }
+
+    .amount-options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .amount-option {
+      flex: 1;
+      min-width: 80px;
+      padding: 14px 10px;
+      border-radius: 16px;
+      border: 2px solid #c0f0d0;
+      background: white;
+      font-weight: 700;
+      font-size: 18px;
+      color: #00883a;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    .amount-option:hover { border-color: #00c853; background: #f0fff4; }
+    .amount-option.selected { background: #00c853; color: white; border-color: #00c853; }
+
+    .custom-amount-input { display: none; margin-bottom: 20px; }
+    .custom-amount-input.active { display: block; }
+
+    .success-message { display: none; text-align: center; padding: 30px; }
+    .success-message .success-icon { font-size: 64px; margin-bottom: 20px; }
+    .success-message h3 { color: #00a84f; margin-bottom: 15px; }
+    .success-message p { font-size: 18px; line-height: 1.6; color: #2d4a3a; }
+
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .progress-step {
+      width: 40px;
+      height: 6px;
+      border-radius: 3px;
+      background: #c0f0d0;
+      transition: 0.3s;
+    }
+    .progress-step.active { background: #00c853; }
+    .progress-step.completed { background: #00a84f; }
+
+    .step-content { display: none; }
+    .step-content.active { display: block; }
+
+    @media (max-width: 1024px) {
+      .donate-cards { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; gap: 30px; }
+      .coin-wrapper { height: 350px; }
+      h1 { font-size: 42px; }
+      h2 { font-size: 36px; }
+      .card-vertical { flex-direction: column; gap: 20px; }
+      .card-icon-wrapper { width: 100px; }
+      .project-icon-large { width: 100px; height: 100px; }
+      .modal-content { padding: 25px; }
+      .donate-cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container wrap">
+      <div class="logo">
+        <img src="фавикон.svg" alt="Логотип" style="height: 40px; filter: brightness(0) invert(1);">
+        Доброе дело
+      </div>
+      <div class="nav-links">
+        <a href="#about">О проекте</a>
+        <a href="#projects">Проекты</a>
+        <a href="#help">Как помочь</a>
+        <a href="#reports">Отчёты</a>
+        <a href="#donate">Пожертвовать</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container grid">
+      <div>
+        <h1>Делать добро —<br>это красиво</h1>
+        <p class="lead">Помогаем детям и животным. Поддерживаем семьи. Каждое пожертвование превращается в реальную помощь.</p>
+        <a class="btn" href="#donate">Помоги сейчас!</a>
+        <p style="margin-top: 20px; font-weight: 600; background: rgba(255,255,255,0.2); padding: 10px 24px; border-radius: 40px; display: inline-block; backdrop-filter: blur(4px); font-size: 18px;">Фонд от ГАПОУ КК ЛСПК</p>
+      </div>
+      <div class="coin-wrapper" id="coin-container"></div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="container">
+      <h2>О проекте</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p><strong>«Доброе дело»</strong> — это студенческая инициатива, созданная при поддержке <strong>ГАПОУ КК ЛСПК</strong>. Здесь объединяются неравнодушные люди, чтобы помогать тем, кто нуждается в заботе и внимании. Проект доказывает, что даже небольшие усилия могут изменить жизни к лучшему.</p>
+          <h3 style="color: #00a84f; margin-top: 28px; font-size: 28px;">Цель проекта</h3>
+          <p style="font-size: 20px; line-height: 1.8; padding: 22px 28px; border-radius: 24px;  background: rgba(0, 200, 80, 0.06); border: 2px solid rgba(0, 200, 80, 0.12); margin-top: 12px;">Популяризация культуры благотворительности, добровольчества и взаимопомощи среди жителей Ленинградского муниципального района, а также повышение узнаваемости благотворительного фонда «Доброе дело» через современные цифровые технологии, информирование населения о социальных инициативах и вовлечение граждан в добрые дела и благотворительные акции.</p>
+          <h3 style="color: #00a84f; margin-top: 28px; font-size: 28px;">Задачи</h3>
+          <ul>
+            <li>Повышение осведомлённости жителей Ленинградского муниципального района о деятельности фонда «Доброе дело».</li>
+            <li>Формирование положительного отношения к благотворительности и волонтёрству среди молодёжи.</li>
+            <li>Привлечение новых благотворителей, партнёров и волонтёров.</li>
+            <li>Освещение результатов благотворительных акций через цифровую платформу и социальные сети.</li>
+            <li>Создание удобных инструментов для участия граждан в благотворительной деятельности.</li>
+          </ul>
+        </div>
+        <div class="about-image">
+          <img src="https://avatars.mds.yandex.net/i?id=438a6d456fb8156eebffee563e9871f5_l-4247344-images-thumbs&n=13" alt="Доброе дело — картинка проекта">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Наши проекты</h2>
+      <div class="cards-vertical">
+        <div class="card-vertical">
+          <div class="card-icon-wrapper"><img src="логопп3.svg" alt="Помощь детям" class="project-icon-large"></div>
+          <div class="card-content">
+            <h3>Помощь детям</h3>
+            <p>Проект направлен на поддержку детей из малообеспеченных и многодетных семей, а также детей с ограниченными возможностями здоровья. Мы организуем сбор средств на дорогостоящее лечение, реабилитационные программы, покупку специализированного оборудования и лекарственных препаратов.</p>
+            <p>Кроме того, в рамках проекта проводятся регулярные акции по сбору канцелярских товаров, школьной формы и развивающих игр. Наши волонтёры посещают детские дома и больницы, даря детям внимание, заботу и веру в чудо.</p>
+            <div><span class="stats-badge">Более 450 детей получили помощь</span><span class="stats-badge">Собрано 1,8 млн рублей</span><span class="stats-badge">15 проведённых акций</span></div>
+          </div>
+        </div>
+        <div class="card-vertical">
+          <div class="card-icon-wrapper"><img src="собака.svg" alt="Помощь животным" class="project-icon-large"></div>
+          <div class="card-content">
+            <h3>Помощь животным</h3>
+            <p>Наш фонд активно сотрудничает с приютами для бездомных животных. Мы помогаем с закупкой кормов, медикаментов, оплатой ветеринарных услуг, включая стерилизацию и вакцинацию. В 2025 году нам удалось построить 8 новых вольеров для собак и оборудовать карантинную зону для кошек.</p>
+            <p>Особое внимание уделяется программе «Дом для друга» — поиску ответственных хозяев для животных из приютов. Проводим фотовыставки и дни открытых дверей, где каждый желающий может познакомиться с питомцами и забрать их домой.</p>
+            <div><span class="stats-badge">120 животных обрели дом</span><span class="stats-badge">3 тонны корма передано</span><span class="stats-badge">8 новых вольеров</span></div>
+          </div>
+        </div>
+        <div class="card-vertical">
+          <div class="card-icon-wrapper"><img src="дом.svg" alt="Социальные программы" class="project-icon-large"></div>
+          <div class="card-content">
+            <h3>Социальные программы</h3>
+            <p>Социальные программы фонда охватывают широкий спектр направлений: от адресной продуктовой помощи до юридической поддержки. Мы помогаем малоимущим семьям, одиноким пожилым людям и людям, оказавшимся в трудной жизненной ситуации.</p>
+            <p>В рамках программы «Тёплый дом» предоставляется помощь в оплате коммунальных услуг, а акция «Собери ребёнка в школу» ежегодно обеспечивает сотни детей необходимыми принадлежностями к началу учебного года. Также работает бесплатная юридическая консультация по социальным вопросам.</p>
+            <div><span class="stats-badge">320 семей получили поддержку</span><span class="stats-badge">500 продуктовых наборов</span><span class="stats-badge">Круглогодичная помощь</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="container">
+      <h2>Как помочь</h2>
+      <div class="cards-vertical">
+        <div class="card-vertical">
+          <div class="card-content" style="flex: 1;">
+            <h3>Разовое пожертвование</h3>
+            <p class="help-detail"><strong>Как это работает:</strong> Вы переводите любую сумму единоразово. Средства направляются на самые срочные нужды фонда — покупку лекарств, корма для животных или продуктовые наборы для семей. Каждый рубль важен и будет использован максимально эффективно.</p>
+            <p class="help-detail"><strong>Способы перевода:</strong> Банковская карта, СБП, электронные кошельки. После перевода вы получите чек и ссылку на отчёт о расходовании средств.</p>
+            <button class="help-action-btn" data-modal="modal-onetime">Помочь разово</button>
+          </div>
+        </div>
+        <div class="card-vertical">
+          <div class="card-content" style="flex: 1;">
+            <h3>Ежемесячная помощь</h3>
+            <p class="help-detail"><strong>Регулярная поддержка:</strong> Оформите автоплатёж на комфортную для вас сумму. Даже 300 рублей в месяц позволяют фонду планировать долгосрочные проекты и обеспечивать стабильную помощь нуждающимся.</p>
+            <p class="help-detail"><strong>Ваш вклад в цифрах:</strong> 300 рублей — неделя корма для собаки из приюта. 500 рублей — канцелярский набор для ребёнка. 1000 рублей — курс витаминов для пожилого человека.</p>
+            <button class="help-action-btn" data-modal="modal-monthly">Оформить подписку</button>
+          </div>
+        </div>
+        <div class="card-vertical">
+          <div class="card-content" style="flex: 1;">
+            <h3>Волонтёрство</h3>
+            <p class="help-detail"><strong>Присоединяйтесь к команде:</strong> Волонтёры — это сердце нашего фонда. Вы можете помогать на мероприятиях, доставлять продукты и лекарства, фотографировать животных для поиска хозяев, проводить мастер-классы или просто дарить внимание тем, кто в нём нуждается.</p>
+            <button class="help-action-btn" data-modal="modal-volunteer">Стать волонтёром</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <h2>Галерея добрых дел</h2>
+      <div class="gallery3d">
+        <div class="gallery-item"><img src="помощь детям.png" alt="Дети"></div>
+        <div class="gallery-item"><img src="помощь животным.png" alt="Животные"></div>
+        <div class="gallery-item"><img src="семьи.png" alt="Семьи"></div>
+        <div class="gallery-item"><img src="ab254c9b-8b1d-4e57-90e4-f4126d6c8224.jfif" alt="Акция"></div>
+        <div class="gallery-item"><img src="b7947dd8-2527-4602-a83b-d638ba41e73c.jfif" alt="Волонтеры"></div>
+        <div class="gallery-item"><img src="78fe76e10b6f4caf81d0940175d1c09f.png" alt="Помощь"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reports">
+    <div class="container">
+      <h2>Отчёты</h2>
+      <div class="cards-vertical">
+        <div class="card-vertical">
+          <div class="card-content">
+            <h3>2024 год</h3>
+            <p>В 2024 году фонд оказал помощь 1200 семьям, оказавшимся в трудной жизненной ситуации. Было проведено 25 благотворительных акций, в которых приняли участие более 300 волонтёров. Общая сумма собранных средств составила 2,4 миллиона рублей.</p>
+            <p>Ключевые проекты года: запуск программы «Тёплый дом», первая фотовыставка животных из приютов, сбор школьных принадлежностей для 500 детей.</p>
+            <div>
+              <span class="stats-badge">1200 семей</span>
+              <span class="stats-badge">2,4 млн рублей</span>
+              <span class="stats-badge">25 акций</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-vertical">
+          <div class="card-content">
+            <h3>2025 год</h3>
+            <p>В 2025 году масштаб деятельности фонда значительно вырос. На благотворительность направлено 3 миллиона рублей. Открыто партнёрство с тремя новыми приютами, запущена программа регулярных пожертвований, в которой участвуют уже 150 человек.</p>
+            <p>Особое достижение — 120 животных обрели новый дом, а 450 детей получили адресную помощь. Команда волонтёров выросла до 400 человек.</p>
+            <div>
+              <span class="stats-badge">3 млн рублей</span>
+              <span class="stats-badge">400 волонтёров</span>
+              <span class="stats-badge">150 подписчиков</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="donate">
+    <div class="container">
+      <h2>Формы пожертвования</h2>
+      <div class="donate-cards">
+        <div class="donate-card card-lightning" data-modal="modal-single-step">
+          <div class="card-badge">БЫСТРО</div>
+          <div class="card-graphic">⚡</div>
+          <div class="card-title">Одношаговая</div>
+          <div class="card-pattern"></div>
+        </div>
+        <div class="donate-card card-steps" data-modal="modal-multi-step">
+          <div class="card-badge">ПОДРОБНО</div>
+          <div class="card-graphic">📋</div>
+          <div class="card-title">Многошаговая</div>
+          <div class="card-pattern"></div>
+        </div>
+        <div class="donate-card card-coins" data-modal="modal-amount-select">
+          <div class="card-badge">УДОБНО</div>
+          <div class="card-graphic">💎</div>
+          <div class="card-title">Выбор суммы</div>
+          <div class="card-pattern"></div>
+        </div>
+        <div class="donate-card card-heartbeat" data-modal="modal-recurring">
+          <div class="card-badge">НАДЁЖНО</div>
+          <div class="card-graphic">💖</div>
+          <div class="card-title">Регулярная</div>
+          <div class="card-pattern"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>2026 Благотворительный фонд «Доброе дело» (ГАПОУ КК ЛСПК)</p>
+    <p style="margin-top: 12px; font-size: 16px; opacity: 0.85;">Студенческая инициатива при поддержке ГАПОУ КК ЛСПК</p>
+  </footer>
+
+  <!-- Модальные окна -->
+  <div id="modal-single-step" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>⚡ Быстрое пожертвование</h3>
+      <p class="modal-subtitle">Заполните данные и оплатите в один клик.</p>
+      <form id="form-single-step">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email для чека" required>
+        <input type="number" placeholder="Сумма в рублях" required min="10">
+        <button type="submit" class="btn btn-green">Оплатить</button>
+      </form>
+      <div class="success-message" id="success-single-step">
+        <div class="success-icon">✅</div>
+        <h3>Платёж успешно выполнен!</h3>
+        <p>Благодарим вас за пожертвование! Чек отправлен на email.</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-single-step')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-multi-step" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>📋 Пошаговое оформление</h3>
+      <p class="modal-subtitle">Шаг за шагом заполните информацию.</p>
+      <div class="progress-steps" id="progress-multi">
+        <div class="progress-step active"></div>
+        <div class="progress-step"></div>
+        <div class="progress-step"></div>
+      </div>
+      <form id="form-multi-step">
+        <div class="step-content active" data-step="1">
+          <label style="font-weight: 600; margin-bottom: 8px; display: block;">Шаг 1: Личные данные</label>
+          <input type="text" placeholder="Ваше имя" required>
+          <input type="email" placeholder="Email" required>
+          <button type="button" class="btn btn-green next-step">Далее</button>
+        </div>
+        <div class="step-content" data-step="2">
+          <label style="font-weight: 600; margin-bottom: 8px; display: block;">Шаг 2: Выбор проекта</label>
+          <select required>
+            <option value="">Выберите проект</option>
+            <option value="children">Помощь детям</option>
+            <option value="animals">Помощь животным</option>
+            <option value="social">Социальные программы</option>
+            <option value="any">На усмотрение фонда</option>
+          </select>
+          <input type="number" placeholder="Сумма в рублях" required min="10">
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn prev-step" style="flex:1; background: #e0e0e0; color: #333; border: none; outline: none;">Назад</button>
+            <button type="button" class="btn btn-green next-step" style="flex:1;">Далее</button>
+          </div>
+        </div>
+        <div class="step-content" data-step="3">
+          <label style="font-weight: 600; margin-bottom: 8px; display: block;">Шаг 3: Пожелания и оплата</label>
+          <textarea rows="3" placeholder="Дополнительные пожелания (необязательно)"></textarea>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn prev-step" style="flex:1; background: #e0e0e0; color: #333; border: none; outline: none;">Назад</button>
+            <button type="submit" class="btn btn-green" style="flex:1;">Оплатить</button>
+          </div>
+        </div>
+      </form>
+      <div class="success-message" id="success-multi-step">
+        <div class="success-icon">✅</div>
+        <h3>Платёж успешно выполнен!</h3>
+        <p>Спасибо за ваше пожертвование! Отчёт о расходовании средств придёт на email.</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-multi-step')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-amount-select" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>💎 Выбор суммы пожертвования</h3>
+      <p class="modal-subtitle">Выберите готовую сумму или укажите свою.</p>
+      <form id="form-amount-select">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email для чека" required>
+        <label style="font-weight: 600; margin-bottom: 10px; display: block;">Выберите сумму:</label>
+        <div class="amount-options" id="amount-options">
+          <button type="button" class="amount-option" data-amount="500">500 ₽</button>
+          <button type="button" class="amount-option" data-amount="1000">1000 ₽</button>
+          <button type="button" class="amount-option" data-amount="3000">3000 ₽</button>
+          <button type="button" class="amount-option" data-amount="custom">Своя сумма</button>
+        </div>
+        <div class="custom-amount-input" id="custom-amount-wrapper">
+          <input type="number" id="custom-amount" placeholder="Введите свою сумму" min="10">
+        </div>
+        <input type="hidden" id="selected-amount" name="amount" value="">
+        <button type="submit" class="btn btn-green">Оплатить</button>
+      </form>
+      <div class="success-message" id="success-amount-select">
+        <div class="success-icon">✅</div>
+        <h3>Платёж на сумму <span id="paid-amount"></span> ₽ выполнен!</h3>
+        <p>Благодарим вас за щедрость! Чек отправлен на email.</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-amount-select')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-recurring" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>💖 Регулярная помощь</h3>
+      <p class="modal-subtitle">Настройте ежемесячный автоплатёж.</p>
+      <form id="form-recurring">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email для связи" required>
+        <div class="form-row">
+          <select required>
+            <option value="">Сумма в месяц</option>
+            <option value="300">300 ₽</option>
+            <option value="500">500 ₽</option>
+            <option value="1000">1000 ₽</option>
+            <option value="3000">3000 ₽</option>
+          </select>
+          <select required>
+            <option value="">День списания</option>
+            <option value="1">1 числа</option>
+            <option value="5">5 числа</option>
+            <option value="10">10 числа</option>
+            <option value="15">15 числа</option>
+            <option value="20">20 числа</option>
+            <option value="25">25 числа</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-green">Подписаться</button>
+      </form>
+      <div class="success-message" id="success-recurring">
+        <div class="success-icon">✅</div>
+        <h3>Подписка оформлена!</h3>
+        <p>Спасибо за регулярную поддержку!</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-recurring')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-onetime" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>Разовое пожертвование</h3>
+      <form id="form-onetime-help">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email для чека" required>
+        <input type="number" placeholder="Сумма в рублях" required min="10">
+        <button type="submit" class="btn btn-green">Перейти к оплате</button>
+      </form>
+      <div class="success-message" id="success-onetime-help">
+        <div class="success-icon">✅</div><h3>Готово!</h3><p>Спасибо за помощь!</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-onetime')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-monthly" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>Ежемесячная подписка</h3>
+      <form id="form-monthly-help">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="email" placeholder="Email для связи" required>
+        <select required>
+          <option value="">Выберите сумму в месяц</option>
+          <option value="300">300 рублей</option>
+          <option value="500">500 рублей</option>
+          <option value="1000">1000 рублей</option>
+          <option value="3000">3000 рублей</option>
+        </select>
+        <button type="submit" class="btn btn-green">Оформить подписку</button>
+      </form>
+      <div class="success-message" id="success-monthly-help">
+        <div class="success-icon">✅</div><h3>Готово!</h3><p>Спасибо за подписку!</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-monthly')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-volunteer" class="modal">
+    <div class="modal-content">
+      <button class="close-btn">&times;</button>
+      <h3>Стать волонтёром</h3>
+      <form id="form-volunteer-help">
+        <input type="text" placeholder="ФИО полностью" required>
+        <input type="tel" placeholder="Контактный телефон" required>
+        <textarea rows="4" placeholder="Расскажите, чем хотите помогать"></textarea>
+        <button type="submit" class="btn btn-green">Отправить заявку</button>
+      </form>
+      <div class="success-message" id="success-volunteer-help">
+        <div class="success-icon">✅</div><h3>Заявка принята!</h3><p>Наш координатор свяжется с вами.</p>
+        <button class="btn btn-green" style="margin-top: 20px;" onclick="closeModal('modal-volunteer')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.157.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.157.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const container = document.getElementById('coin-container');
+    if (!container) throw new Error('Контейнер для монеты не найден');
+
+    const scene = new THREE.Scene();
+    scene.background = null;
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 2.5, 7);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ 
+      antialias: true, 
+      alpha: true 
+    });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    container.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(5, 8, 5);
+    scene.add(keyLight);
+
+    const fillLight = new THREE.DirectionalLight(0xfff5e6, 1.6);
+    fillLight.position.set(-3, 1, 3);
+    scene.add(fillLight);
+
+    const rimLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    rimLight.position.set(0, -1, -4);
+    scene.add(rimLight);
+
+    const topLight = new THREE.DirectionalLight(0xe0ffe0, 1.8);
+    topLight.position.set(0, 7, 0);
+    scene.add(topLight);
+
+    function createCoinTexture(symbol, text) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+
+      const gradient = ctx.createRadialGradient(256, 200, 20, 256, 256, 300);
+      gradient.addColorStop(0, '#FFD700');
+      gradient.addColorStop(0.7, '#DAA520');
+      gradient.addColorStop(1, '#B8860B');
+      ctx.fillStyle = gradient;
+      ctx.beginPath();
+      ctx.arc(256, 256, 240, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#B8860B';
+      ctx.lineWidth = 18;
+      ctx.beginPath();
+      ctx.arc(256, 256, 232, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#8B6914';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(256, 256, 242, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = '#5C3A0A';
+      ctx.font = 'bold 130px "Open Sans", "Arial", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(symbol, 256, 230);
+
+      ctx.font = 'bold 48px "Open Sans", "Arial", sans-serif';
+      ctx.fillStyle = '#4A3000';
+      ctx.fillText(text, 256, 340);
+
+      return new THREE.CanvasTexture(canvas);
+    }
+
+    const faceTexture = createCoinTexture('❤️', 'ДОБРО');
+    const backTexture = createCoinTexture('₽', 'СПАСИБО');
+    
+    const sideMaterial = new THREE.MeshStandardMaterial({
+      color: 0xDAA520,
+      metalness: 0.9,
+      roughness: 0.2,
+    });
+
+    const topMaterial = new THREE.MeshStandardMaterial({
+      map: faceTexture,
+      metalness: 0.85,
+      roughness: 0.25,
+    });
+
+    const bottomMaterial = new THREE.MeshStandardMaterial({
+      map: backTexture,
+      metalness: 0.85,
+      roughness: 0.25,
+    });
+
+    const radius = 2.2;
+    const height = 0.28;
+    const radialSegments = 64;
+    const geometry = new THREE.CylinderGeometry(radius, radius, height, radialSegments);
+    
+    const coin = new THREE.Mesh(geometry, [sideMaterial, topMaterial, bottomMaterial]);
+
+    const coinGroup = new THREE.Group();
+    coinGroup.add(coin);
+    coinGroup.rotation.x = -Math.PI / 2;
+    scene.add(coinGroup);
+
+    const glowGeometry = new THREE.CylinderGeometry(radius + 0.15, radius + 0.15, 0.05, 64);
+    const glowMaterial = new THREE.MeshStandardMaterial({
+      color: 0xFFD700,
+      emissive: 0xFFD700,
+      emissiveIntensity: 0.3,
+      metalness: 0.4,
+      roughness: 0.6,
+      transparent: true,
+      opacity: 0.45
+    });
+    const glowRing = new THREE.Mesh(glowGeometry, glowMaterial);
+    coinGroup.add(glowRing);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      coinGroup.rotation.y += 0.008;
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    window.addEventListener('resize', () => {
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+    });
+
+    let isDragging = false;
+    let previousMousePosition = { x: 0, y: 0 };
+
+    container.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      previousMousePosition = { x: e.clientX, y: e.clientY };
+    });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+    });
+
+    container.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      const deltaX = e.clientX - previousMousePosition.x;
+      const deltaY = e.clientY - previousMousePosition.y;
+      coinGroup.rotation.y += deltaX * 0.005;
+      coinGroup.rotation.x += deltaY * 0.005;
+      previousMousePosition = { x: e.clientX, y: e.clientY };
+    });
+
+    container.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      }
+    });
+
+    window.addEventListener('touchend', () => {
+      isDragging = false;
+    });
+
+    container.addEventListener('touchmove', (e) => {
+      if (!isDragging || e.touches.length !== 1) return;
+      const deltaX = e.touches[0].clientX - previousMousePosition.x;
+      const deltaY = e.touches[0].clientY - previousMousePosition.y;
+      coinGroup.rotation.y += deltaX * 0.005;
+      coinGroup.rotation.x += deltaY * 0.005;
+      previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    });
+
+    console.log('3D-монета работает!');
+  </script>
+
+  <script>
+    (function() {
+      const galleryCards = document.querySelectorAll('.gallery-item');
+      const radius = 350;
+      galleryCards.forEach((card, i) => {
+        const angle = (360 / galleryCards.length) * i;
+        card.style.transform = `rotateY(${angle}deg) translateZ(${radius}px)`;
+      });
+      let rotate = 0;
+      function animateGallery() {
+        rotate += 0.2;
+        const gallery = document.querySelector('.gallery3d');
+        if(gallery) gallery.style.transform = `perspective(1400px) rotateY(${rotate}deg)`;
+        requestAnimationFrame(animateGallery);
+      }
+      animateGallery();
+
+      window.closeModal = function(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+          modal.style.display = 'none';
+          const form = modal.querySelector('form');
+          const success = modal.querySelector('.success-message');
+          if (form) form.style.display = 'block';
+          if (success) success.style.display = 'none';
+          if (modalId === 'modal-multi-step') resetMultiStep();
+          if (modalId === 'modal-amount-select') resetAmountSelect();
+        }
+      };
+
+      document.querySelectorAll('[data-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const modal = document.getElementById(btn.getAttribute('data-modal'));
+          if (modal) {
+            modal.style.display = 'flex';
+            if (modal.id === 'modal-multi-step') resetMultiStep();
+            if (modal.id === 'modal-amount-select') resetAmountSelect();
+            const form = modal.querySelector('form');
+            const success = modal.querySelector('.success-message');
+            if (form) { form.style.display = 'block'; form.reset(); }
+            if (success) success.style.display = 'none';
+          }
+        });
+      });
+
+      document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.addEventListener('click', () => { btn.closest('.modal').style.display = 'none'; });
+      });
+
+      window.addEventListener('click', (e) => {
+        document.querySelectorAll('.modal').forEach(m => { if (e.target === m) m.style.display = 'none'; });
+      });
+
+      const handleFormSubmit = (formId, successId) => {
+        const form = document.getElementById(formId);
+        if (form) form.addEventListener('submit', e => {
+          e.preventDefault();
+          const btn = form.querySelector('button[type="submit"]');
+          if (btn) { btn.textContent = 'Обработка...'; btn.disabled = true; }
+          setTimeout(() => {
+            form.style.display = 'none';
+            const s = document.getElementById(successId);
+            if (s) s.style.display = 'block';
+            if (btn) { btn.textContent = 'Оплатить'; btn.disabled = false; }
+          }, 1500);
+        });
+      };
+
+      handleFormSubmit('form-single-step', 'success-single-step');
+      handleFormSubmit('form-multi-step', 'success-multi-step');
+      handleFormSubmit('form-amount-select', 'success-amount-select');
+      handleFormSubmit('form-recurring', 'success-recurring');
+      handleFormSubmit('form-onetime-help', 'success-onetime-help');
+      handleFormSubmit('form-monthly-help', 'success-monthly-help');
+      handleFormSubmit('form-volunteer-help', 'success-volunteer-help');
+
+      function resetMultiStep() {
+        document.querySelectorAll('#modal-multi-step .step-content').forEach((s, i) => { s.classList.toggle('active', i === 0); });
+        document.querySelectorAll('#progress-multi .progress-step').forEach((p, i) => { p.classList.remove('active', 'completed'); if (i === 0) p.classList.add('active'); });
+      }
+
+      const multiForm = document.getElementById('form-multi-step');
+      if (multiForm) multiForm.addEventListener('click', e => {
+        const step = multiForm.querySelector('.step-content.active');
+        if (e.target.classList.contains('next-step')) {
+          if ([...step.querySelectorAll('[required]')].some(i => !i.value)) { alert('Заполните обязательные поля.'); return; }
+          const next = step.nextElementSibling;
+          if (next?.classList.contains('step-content')) { step.classList.remove('active'); next.classList.add('active'); updateProgress(); }
+        }
+        if (e.target.classList.contains('prev-step')) {
+          const prev = step.previousElementSibling;
+          if (prev?.classList.contains('step-content')) { step.classList.remove('active'); prev.classList.add('active'); updateProgress(); }
+        }
+      });
+
+      function updateProgress() {
+        const steps = [...document.querySelectorAll('#modal-multi-step .step-content')];
+        const idx = steps.findIndex(s => s.classList.contains('active'));
+        document.querySelectorAll('#progress-multi .progress-step').forEach((p, i) => {
+          p.classList.remove('active', 'completed');
+          if (i < idx) p.classList.add('completed');
+          if (i === idx) p.classList.add('active');
+        });
+      }
+
+      function resetAmountSelect() {
+        document.querySelectorAll('#amount-options .amount-option').forEach(o => o.classList.remove('selected'));
+        document.getElementById('custom-amount-wrapper')?.classList.remove('active');
+        document.getElementById('selected-amount').value = '';
+      }
+
+      document.getElementById('amount-options')?.addEventListener('click', e => {
+        if (!e.target.classList.contains('amount-option')) return;
+        document.querySelectorAll('#amount-options .amount-option').forEach(o => o.classList.remove('selected'));
+        e.target.classList.add('selected');
+        const val = e.target.dataset.amount;
+        if (val === 'custom') {
+          document.getElementById('custom-amount-wrapper').classList.add('active');
+          document.getElementById('selected-amount').value = '';
+        } else {
+          document.getElementById('custom-amount-wrapper').classList.remove('active');
+          document.getElementById('selected-amount').value = val;
+        }
+      });
+
+      document.getElementById('custom-amount')?.addEventListener('input', function() {
+        document.getElementById('selected-amount').value = this.value;
+      });
+
+      document.getElementById('form-amount-select')?.addEventListener('submit', function() {
+        const amt = document.getElementById('selected-amount').value || document.getElementById('custom-amount')?.value;
+        const el = document.getElementById('paid-amount');
+        if (el && amt) el.textContent = amt;
+      });
+
+    })();
+  </script>
+</body>
+</html>
